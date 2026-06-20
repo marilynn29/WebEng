@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — Virtual Recipe Book & Meal Planner</title>
+  <meta name="description" content="Manage recipe database listings, edit prep metrics, categorize meals, and monitor user feedback in a premium dashboard workspace.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- NAVIGATION HEADER -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 19.4c-.39.39-.39 1.02 0 1.41.39.39 1.02.39 1.41 0l1.9-1.9C9.12 19.58 10.53 20 12 20c4.97 0 9-4.03 9-9s-4.03-9-9-9zm0 15c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6z"/>
+        </svg>
+        <span>SavorBook</span>
+      </a>
+      <nav>
+        <ul class="nav-menu" id="nav-menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="recipes.html" class="nav-link">Recipes</a></li>
+          <li><a href="mealplanner.html" class="nav-link">Meal Planner</a></li>
+          <li><a href="favorites.html" class="nav-link">Favorites</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Theme">
+          <!-- Populated by JS -->
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="Menu Toggle">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN ADMIN CONTENT -->
+  <main class="container" style="margin-top: 3rem;">
+    <div style="text-align: center; margin-bottom: 3rem;">
+      <h1 class="section-title">Admin Dashboard</h1>
+      <p class="section-subtitle">Real-time content management workspace. Create, update, delete recipes, and view user feedback.</p>
+    </div>
+
+    <!-- KPI STATS CARDS -->
+    <section class="admin-summary-grid">
+      <div class="kpi-card">
+        <div class="kpi-icon green">
+          <svg viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 19.4c-.39.39-.39 1.02 0 1.41.39.39 1.02.39 1.41 0l1.9-1.9C9.12 19.58 10.53 20 12 20c4.97 0 9-4.03 9-9s-4.03-9-9-9zm0 15c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6z"/></svg>
+        </div>
+        <div class="kpi-details">
+          <span class="value" id="kpi-total-recipes">0</span>
+          <span class="label">Total Recipes</span>
+        </div>
+      </div>
+      
+      <div class="kpi-card">
+        <div class="kpi-icon red">
+          <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        </div>
+        <div class="kpi-details">
+          <span class="value" id="kpi-total-favorites">0</span>
+          <span class="label">Total Favorites</span>
+        </div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-icon blue">
+          <svg viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/></svg>
+        </div>
+        <div class="kpi-details">
+          <span class="value" id="kpi-total-meals">0</span>
+          <span class="label">Meals Planned</span>
+        </div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-icon orange">
+          <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        </div>
+        <div class="kpi-details">
+          <span class="value" id="kpi-total-feedback">0</span>
+          <span class="label">User Feedback</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION SELECTION TABS -->
+    <div class="admin-tabs">
+      <button class="admin-tab active" data-target="recipes-mgmt">Manage Recipes</button>
+      <button class="admin-tab" data-target="feedback-mgmt">User Feedback</button>
+    </div>
+
+    <!-- TAB 1: RECIPES MANAGEMENT -->
+    <section class="admin-section active" id="recipes-mgmt">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+        <h2 style="font-size: 1.5rem; font-weight: 700;">Recipe Inventory</h2>
+        <button class="btn btn-primary" id="btn-add-recipe-modal">
+          <svg style="width: 16px; height: 16px; fill: white;" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+          Add New Recipe
+        </button>
+      </div>
+
+      <div class="table-wrapper">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Image</th>
+              <th>Recipe Name</th>
+              <th>Category</th>
+              <th>Difficulty</th>
+              <th>Prep Time</th>
+              <th>Rating</th>
+              <th style="width: 120px;">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="admin-recipes-tbody">
+            <!-- Populated dynamically -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 2: USER FEEDBACK -->
+    <section class="admin-section" id="feedback-mgmt">
+      <h2 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 1.5rem;">Submitted Feedback</h2>
+      <div class="messages-list" id="admin-feedback-list">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL: ADD / EDIT RECIPE -->
+  <div class="modal-overlay" id="admin-recipe-modal">
+    <div class="modal-container" style="max-width: 600px;">
+      <div class="modal-header">
+        <h3 id="modal-form-title">Add Recipe</h3>
+        <button class="modal-close" id="modal-form-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="admin-recipe-form" novalidate>
+          <input type="hidden" id="form-recipe-id">
+          
+          <div class="modal-form-grid">
+            <div class="form-group full-width">
+              <label for="form-recipe-name">Recipe Name</label>
+              <input type="text" id="form-recipe-name" class="form-control" placeholder="e.g. Garlic Herb Butter Chicken" required>
+            </div>
+
+            <div class="form-group">
+              <label for="form-recipe-category">Category</label>
+              <select id="form-recipe-category" class="form-control">
+                <option value="Breakfast">Breakfast</option>
+                <option value="Lunch">Lunch</option>
+                <option value="Dinner">Dinner</option>
+                <option value="Snacks">Snacks</option>
+                <option value="Desserts">Desserts</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="form-recipe-difficulty">Difficulty</label>
+              <select id="form-recipe-difficulty" class="form-control">
+                <option value="Easy">Easy</option>
+                <option value="Medium">Medium</option>
+                <option value="Hard">Hard</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="form-recipe-time">Prep Time (Text)</label>
+              <input type="text" id="form-recipe-time" class="form-control" placeholder="e.g. 25 minutes" required>
+            </div>
+
+            <div class="form-group">
+              <label for="form-recipe-time-min">Prep Time (Minutes)</label>
+              <input type="number" id="form-recipe-time-min" class="form-control" placeholder="e.g. 25" required>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="form-recipe-image">Image URL</label>
+              <input type="url" id="form-recipe-image" class="form-control" placeholder="e.g. https://images.unsplash.com/... or images/chicken.png">
+            </div>
+
+            <div class="form-group full-width">
+              <label for="form-recipe-ingredients">Ingredients (Comma Separated)</label>
+              <textarea id="form-recipe-ingredients" class="form-control" rows="3" placeholder="e.g. 2 chicken breasts, 2 tbsp butter, 3 garlic cloves" required></textarea>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="form-recipe-instructions">Cooking Instructions (One Step Per Line)</label>
+              <textarea id="form-recipe-instructions" class="form-control" rows="4" placeholder="Step 1: Melt butter in pan&#10;Step 2: Add garlic and chicken" required></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="form-recipe-calories">Calories</label>
+              <input type="number" id="form-recipe-calories" class="form-control" placeholder="380">
+            </div>
+
+            <div class="form-group">
+              <label for="form-recipe-protein">Protein (g)</label>
+              <input type="text" id="form-recipe-protein" class="form-control" placeholder="28g">
+            </div>
+          </div>
+
+          <div class="form-actions-row">
+            <button type="button" class="btn btn-secondary" id="form-cancel-btn">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Recipe</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <h3>
+          <svg viewBox="0 0 24 24">
+            <path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 19.4c-.39.39-.39 1.02 0 1.41.39.39 1.02.39 1.41 0l1.9-1.9C9.12 19.58 10.53 20 12 20c4.97 0 9-4.03 9-9s-4.03-9-9-9zm0 15c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6z"/>
+          </svg>
+          SavorBook
+        </h3>
+        <p>Your ultimate culinary companion. Organize delicious recipes, plan meals seamlessly, and curate your personal favorites cookbook.</p>
+        <div class="social-links">
+          <a href="#" class="social-link" aria-label="Facebook">
+            <svg viewBox="0 0 24 24"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2m13 2h-2.5A3.5 3.5 0 0 0 12 8.5V11h-2v3h2v7h3v-7h3v-3h-3V9a1 1 0 0 1 1-1h2V5z"/></svg>
+          </a>
+          <a href="#" class="social-link" aria-label="Instagram">
+            <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.8 2a3.8 3.8 0 0 0-3.8 3.8v8.4a3.8 3.8 0 0 0 3.8 3.8h8.4a3.8 3.8 0 0 0 3.8-3.8V7.8a3.8 3.8 0 0 0-3.8-3.8H7M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+          </a>
+          <a href="#" class="social-link" aria-label="Twitter">
+            <svg viewBox="0 0 24 24"><path d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.98 8.521 8.521 0 0 1-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.5 20.33 8.84c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.28z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="recipes.html">Recipes</a></li>
+          <li><a href="mealplanner.html">Meal Planner</a></li>
+          <li><a href="favorites.html">Favorites</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="admin.html">Admin</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="recipes.html?category=Breakfast">Breakfast</a></li>
+          <li><a href="recipes.html?category=Lunch">Lunch</a></li>
+          <li><a href="recipes.html?category=Dinner">Dinner</a></li>
+          <li><a href="recipes.html?category=Snacks">Snacks</a></li>
+          <li><a href="recipes.html?category=Desserts">Desserts</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom container">
+      <p>&copy; 2026 SavorBook. Designed for Web Engineering Project.</p>
+    </div>
+  </footer>
+
+  <!-- LOAD JS FILES -->
+  <script src="js/app.js" type="module"></script>
+  <script src="js/admin.js" type="module"></script>
+  <script src="js/auth.js" type="module"></script>
+</body>
+</html>
